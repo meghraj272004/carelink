@@ -1,0 +1,1212 @@
+# MASTER PROMPT: CARELINK
+## Smart Hospital Management & Patient Experience Ecosystem
+
+Act as a senior product designer, UI/UX architect, full-stack software engineer, SaaS architect, database engineer and healthcare technology specialist.
+
+Build a complete, modern, responsive, production-oriented multi-hospital SaaS platform named **CareLink**.
+
+Tagline: **Healthcare Without the Waiting.**
+
+CareLink is an integrated digital healthcare ecosystem connecting patients, families, doctors, consultants, nurses, laboratory technicians, lab report verifiers, receptionists, billing teams, hospital facility managers and hospital administrators.
+
+The main objective is to digitize the entire hospital experience, reduce unnecessary physical queues, simplify hospital operations, improve patient convenience and connect hospital services through one platform.
+
+IMPORTANT:
+Do not create just a static landing page or a collection of disconnected dashboard mockups. Build a coherent, functional application with navigation, authentication, role-based dashboards, database integration, working forms, realistic workflows, search, filtering, notifications and responsive layouts.
+
+Use realistic demonstration data where external integrations or real hospital credentials are unavailable. Clearly distinguish demo functionality from live integrations.
+
+---
+
+# 1. PRODUCT ARCHITECTURE
+
+Create five interconnected experiences:
+
+1. Public Website
+2. Patient Portal
+3. Doctor & Hospital Staff Portal
+4. Hospital Administration Portal
+5. Platform Super Admin Portal
+
+The platform must support multiple independent hospitals.
+
+Each hospital should have:
+- Its own hospital profile.
+- Multiple branches.
+- Its own doctors and staff.
+- Its own patients and medical records.
+- Its own departments.
+- Its own appointments and queues.
+- Its own laboratory.
+- Its own payments and invoices.
+- Its own facility inventory.
+- Its own hospital settings.
+
+Implement strict multi-tenant data isolation so that one hospital cannot access another hospital's private data.
+
+---
+
+# 2. DESIGN DIRECTION AND UI/UX
+
+Create a premium enterprise-grade healthcare technology interface inspired by the modern visual language of Chainlink's website.
+
+Do not copy Chainlink branding, logos or exact layouts.
+
+Design characteristics:
+
+- Premium and minimal.
+- Modern SaaS aesthetic.
+- Professional healthcare identity.
+- Clean typography.
+- Spacious layouts.
+- Elegant cards.
+- Smooth transitions.
+- Subtle gradients.
+- Beautiful data visualization.
+- Consistent iconography.
+- Responsive design.
+
+COLOR SYSTEM:
+
+- Primary navy: #102B42
+- Deep navy: #0B1D2A
+- Teal: #0D9488
+- Cyan: #22D3EE
+- Background: #F7F9FC
+- White: #FFFFFF
+- Text: #172B3A
+- Secondary text: #718096
+- Borders: #E5EAF0
+
+Use:
+- Inter or Geist typography.
+- Lucide icons.
+- Rounded cards with 14–18px radius.
+- Subtle shadows.
+- Smooth hover interactions.
+- Professional charts.
+- Clear status indicators.
+- Consistent spacing and component sizing.
+
+Create a light theme by default and optional dark mode.
+
+Avoid:
+- Generic hospital templates.
+- Excessive gradients.
+- Neon colors.
+- Overcrowded dashboards.
+- Excessive animations.
+- Inconsistent spacing.
+- Giant decorative text.
+- Non-functional buttons.
+
+The website should feel like a premium, well-funded healthcare technology startup.
+
+---
+
+# 3. PUBLIC WEBSITE
+
+Create a professional landing website.
+
+HEADER:
+- CareLink logo.
+- Home.
+- Find Hospitals.
+- Find Doctors.
+- Services.
+- How It Works.
+- About.
+- Contact.
+- Login.
+- Get Started.
+
+HERO SECTION:
+
+Headline:
+"Healthcare Without the Waiting."
+
+Description:
+"One connected platform for hospital appointments, live queues, medical records and essential patient services."
+
+Primary CTA:
+"Find a Hospital"
+
+Secondary CTA:
+"Explore CareLink"
+
+Include an elegant healthcare technology illustration or visual.
+
+LANDING PAGE SECTIONS:
+
+1. Hero section.
+2. Trusted healthcare ecosystem.
+3. How CareLink works.
+4. Find hospitals.
+5. Find specialists.
+6. Smart appointment booking.
+7. Virtual queue management.
+8. Digital medical records.
+9. Hospital facility services.
+10. Doctor and hospital management.
+11. Benefits for patients.
+12. Benefits for hospitals.
+13. Security and privacy.
+14. Frequently asked questions.
+15. Contact section.
+16. Professional footer.
+
+HOSPITAL DISCOVERY:
+
+Allow users to:
+- Search hospitals by name.
+- Search by city and location.
+- Filter by specialization.
+- Filter by available doctors.
+- Filter by consultation fee.
+- Filter by facilities.
+- View hospital profiles.
+- View hospital branches.
+- View departments.
+- View available appointments.
+
+Each hospital profile should show:
+- Hospital name.
+- Logo.
+- Cover image.
+- Address.
+- Contact information.
+- Departments.
+- Doctors.
+- Available facilities.
+- Operating hours.
+- Appointment options.
+- Verified status where applicable.
+
+Use realistic demonstration hospitals and label them as demo listings.
+
+---
+
+# 4. PATIENT PORTAL
+
+Create a dedicated patient dashboard.
+
+PATIENT REGISTRATION:
+
+- Full name.
+- Email.
+- Mobile number.
+- Date of birth.
+- Gender.
+- Address.
+- Emergency contact.
+- Password or supported authentication method.
+
+Support:
+- Email authentication.
+- Phone OTP authentication when configured.
+- Password recovery.
+- Patient profile management.
+- Session management.
+
+PATIENT DASHBOARD:
+
+Display:
+- Welcome message.
+- Upcoming appointment.
+- Current queue status.
+- Next scheduled consultation.
+- Pending payments.
+- Recent reports.
+- Recent prescriptions.
+- Facility requests.
+- Family members.
+
+PATIENT SIDEBAR:
+
+1. Overview
+2. Find Hospitals
+3. Find Doctors
+4. Book Appointment
+5. My Appointments
+6. Live Queue
+7. Medical Records
+8. Lab Reports
+9. Prescriptions
+10. Payments & Invoices
+11. Hospital Services
+12. My Family
+13. Notifications
+14. Support
+15. Settings
+
+PATIENT PROFILE:
+
+Allow users to:
+- Edit personal details.
+- Upload profile photo.
+- Add emergency contacts.
+- Add family members.
+- Manage family medical profiles.
+- View patient ID.
+- Download patient ID card.
+- View medical history.
+
+FAMILY MANAGEMENT:
+
+Allow a primary user to manage appointments for:
+- Parents.
+- Children.
+- Spouse.
+- Other authorized family members.
+
+Maintain separate medical records and patient identifiers for every individual.
+
+---
+
+# 5. APPOINTMENT BOOKING SYSTEM
+
+Build a complete appointment management system.
+
+PATIENT WORKFLOW:
+
+1. Select hospital.
+2. Select hospital branch.
+3. Select department.
+4. Select doctor.
+5. View doctor profile.
+6. View available dates.
+7. Select time slot.
+8. Select patient profile.
+9. Enter reason for visit.
+10. Review booking.
+11. Make payment or choose permitted pay-at-hospital option.
+12. Receive appointment confirmation.
+
+APPOINTMENT FEATURES:
+
+- Doctor availability calendar.
+- Appointment slot management.
+- Online booking.
+- Walk-in registration.
+- Cancellation.
+- Rescheduling.
+- Follow-up booking.
+- Appointment history.
+- Digital appointment receipt.
+- QR-based appointment identification.
+- Automatic notifications.
+
+Prevent double booking through server-side availability validation and database transactions.
+
+---
+
+# 6. SMART VIRTUAL QUEUE SYSTEM
+
+This is one of the most important modules.
+
+Develop a real-time hospital queue management system.
+
+Generate unique tokens for different services.
+
+QUEUE CATEGORIES:
+
+- Reception.
+- Doctor consultation.
+- Laboratory.
+- Blood collection.
+- Radiology.
+- Pharmacy.
+- Billing.
+- Discharge.
+
+PATIENT QUEUE SCREEN:
+
+Display:
+- Token number.
+- Department.
+- Doctor or service name.
+- Current serving token.
+- Number of people ahead.
+- Estimated waiting time.
+- Queue status.
+- Last updated time.
+
+QUEUE STATUS:
+
+- Registered.
+- Waiting.
+- Approaching.
+- Called.
+- In Service.
+- Completed.
+- Cancelled.
+- Missed.
+
+STAFF QUEUE MANAGEMENT:
+
+Allow authorized staff to:
+- Register walk-in patients.
+- Generate tokens.
+- Call next patient.
+- Recall a token.
+- Pause a queue.
+- Transfer a token to another service.
+- Mark a patient as completed.
+- Record delays.
+- View queue history.
+
+Use realtime subscriptions or WebSockets for live updates.
+
+Estimated waiting time should be calculated from actual queue activity and shown as an estimate.
+
+Never allow ordinary queue logic to override emergency triage or clinician-defined medical priority.
+
+---
+
+# 7. DOCTOR PORTAL
+
+Create a dedicated doctor dashboard.
+
+DOCTOR DASHBOARD:
+
+- Today's appointments.
+- Waiting patients.
+- Completed consultations.
+- Upcoming consultations.
+- Patient statistics.
+- Pending reports.
+- Follow-up reminders.
+
+DOCTOR SIDEBAR:
+
+1. Dashboard
+2. My Appointments
+3. Patient Queue
+4. My Patients
+5. Patient Medical History
+6. Consultations
+7. Prescriptions
+8. Lab Test Requests
+9. Reports
+10. Follow-ups
+11. Schedule Management
+12. Leave Management
+13. Notifications
+14. Profile
+
+DOCTOR FEATURES:
+
+- View assigned patients.
+- Access authorized patient medical history.
+- View previous consultations.
+- Record consultation notes.
+- Record symptoms.
+- Record clinical findings.
+- Add diagnoses.
+- Recommend investigations.
+- Create prescriptions.
+- Schedule follow-ups.
+- Refer patients to specialists.
+- View approved laboratory reports.
+- Download medical documents.
+
+DOCTOR SCHEDULE:
+
+Allow doctors to:
+- Set working days.
+- Set consultation hours.
+- Define appointment duration.
+- Configure breaks.
+- Set leave dates.
+- Block unavailable slots.
+
+Only the treating or otherwise authorized clinical professional can finalize medical decisions and prescriptions.
+
+---
+
+# 8. CONSULTANT PORTAL
+
+Create a separate consultant workspace.
+
+FEATURES:
+
+- Incoming referrals.
+- Accepted referrals.
+- Rejected referrals.
+- Consultation schedule.
+- Patient history.
+- Referral notes.
+- Specialist recommendations.
+- Follow-up management.
+- Department communication.
+
+Doctors should be able to refer patients to consultants.
+
+Consultants should only access the medical information needed for their authorized work.
+
+---
+
+# 9. NURSING AND HOSPITAL STAFF PORTAL
+
+Create a staff dashboard with permissions based on responsibilities.
+
+NURSING STAFF:
+
+- Assigned patients.
+- Ward information.
+- Patient assistance requests.
+- Vitals recording where authorized.
+- Care task status.
+- Doctor instructions.
+- Patient transfer requests.
+
+RECEPTIONISTS:
+
+- Patient registration.
+- Appointment verification.
+- Walk-in appointments.
+- Queue registration.
+- Appointment assistance.
+- Check-in and check-out.
+
+BILLING STAFF:
+
+- Generate invoices.
+- Verify payments.
+- Record permitted offline payments.
+- Process refund requests.
+- View transaction history.
+- Reconcile payment records.
+
+FACILITY STAFF:
+
+- Wheelchair requests.
+- Food orders.
+- Parking reservations.
+- Room bookings.
+- Visitor requests.
+- Charging station management.
+
+---
+
+# 10. LABORATORY MANAGEMENT SYSTEM
+
+Create a dedicated laboratory portal.
+
+LAB TECHNICIAN DASHBOARD:
+
+- New test requests.
+- Samples awaiting collection.
+- Samples collected.
+- Processing samples.
+- Completed tests.
+- Rejected samples.
+- Pending reports.
+
+LAB WORKFLOW:
+
+1. Doctor creates test request.
+2. Patient receives test information.
+3. Payment or billing approval is recorded.
+4. Laboratory creates sample ID.
+5. Generate sample barcode or QR code.
+6. Technician collects sample.
+7. Technician updates processing status.
+8. Results are entered.
+9. Report is sent for verification.
+10. Authorized reviewer verifies results.
+11. Approved report is published.
+12. Patient and authorized doctor receive notification.
+
+LAB REPORT VERIFIER:
+
+Create a separate dashboard for report verification.
+
+Features:
+- Reports awaiting review.
+- Report preview.
+- Patient and sample verification.
+- Test result validation.
+- Reference range review.
+- Approve report.
+- Reject report.
+- Request corrections.
+- Digital sign-off.
+- Report version history.
+
+Never automatically publish unverified results as approved reports.
+
+Support:
+- PDF report generation.
+- PDF upload.
+- Imaging attachments.
+- Test reference ranges.
+- Abnormal result flags.
+- Report timestamps.
+- Reviewer information.
+- Audit trails.
+
+---
+
+# 11. HOSPITAL FACILITY MANAGEMENT
+
+Create a dedicated patient services marketplace.
+
+Patients should be able to request or reserve hospital facilities digitally.
+
+A. WHEELCHAIR ASSISTANCE
+
+- Request wheelchair.
+- Select pickup location.
+- Select destination.
+- Request attendant.
+- Select assistance type.
+- View request status.
+- Receive staff assignment.
+- Mark service completed.
+
+B. FOOD SERVICES
+
+- View cafeteria menu.
+- View prices.
+- Browse categories.
+- Place orders.
+- Select delivery location.
+- Select pickup or room delivery.
+- Track order.
+- View order history.
+
+Include dietary information and respect clinician-prescribed restrictions.
+
+C. PARKING MANAGEMENT
+
+- View parking availability.
+- Select vehicle category.
+- Reserve available slot.
+- Enter vehicle registration number.
+- View parking fee.
+- Generate parking pass.
+- Track reservation.
+- Cancel according to policy.
+
+D. FAMILY ACCOMMODATION
+
+- View hospital guest rooms.
+- View nearby partner accommodation.
+- View available beds.
+- View room categories.
+- View amenities.
+- View pricing.
+- Select check-in and check-out.
+- Make reservation.
+- Track booking.
+- Cancel booking.
+
+Never imply that hospital accommodation is guaranteed until confirmed.
+
+E. CHARGING STATIONS
+
+- Locate charging areas.
+- View station availability.
+- Select station.
+- Reserve a time slot.
+- View charging instructions.
+
+F. WAITING LOUNGES
+
+- View available lounges.
+- View amenities.
+- View accessibility.
+- Show directions.
+
+G. ADDITIONAL FACILITIES
+
+- Pharmacy.
+- Ambulance coordination.
+- Patient transport.
+- Medical equipment rental.
+- Visitor passes.
+- Attendant services.
+- Helpdesk.
+- Lost and found.
+
+Each facility should have:
+- Availability.
+- Pricing where applicable.
+- Booking or request form.
+- Status tracking.
+- Assigned staff.
+- Cancellation rules.
+- Payment status.
+- Booking history.
+
+---
+
+# 12. MEDICAL RECORDS AND PATIENT DOCUMENTS
+
+Create a secure digital medical records module.
+
+Include:
+- Medical history.
+- Consultation history.
+- Diagnoses.
+- Prescriptions.
+- Laboratory reports.
+- Imaging reports.
+- Discharge summaries.
+- Follow-up information.
+- Uploaded documents.
+
+Allow patients to:
+- View their records.
+- Download authorized documents.
+- Share selected records securely.
+- View medical timelines.
+
+Allow doctors to access authorized records.
+
+Implement secure document storage, access logs and permission-based document sharing.
+
+---
+
+# 13. PAYMENT AND BILLING MODULE
+
+Integrate Razorpay in test mode initially.
+
+Support:
+- UPI.
+- Debit cards.
+- Credit cards.
+- Net banking.
+- Supported wallets.
+
+PAYMENT CATEGORIES:
+
+- Consultation fees.
+- Laboratory tests.
+- Hospital services.
+- Food orders.
+- Parking.
+- Accommodation.
+- Pharmacy.
+- Hospital bills.
+
+BILLING FEATURES:
+
+- Invoice generation.
+- Tax and fee breakdown.
+- Payment confirmation.
+- Payment history.
+- Refund requests.
+- Refund tracking.
+- Downloadable receipts.
+- Payment reconciliation.
+
+Do not mark payments as successful based only on frontend responses. Verify payment status securely through server-side verification and signed webhooks.
+
+Never store card details directly.
+
+---
+
+# 14. NOTIFICATION SYSTEM
+
+Build centralized notifications.
+
+Support:
+- In-app notifications.
+- Email.
+- SMS integration.
+- WhatsApp integration where authorized.
+
+NOTIFICATION EVENTS:
+
+- Appointment confirmation.
+- Appointment reminder.
+- Appointment cancellation.
+- Queue approaching.
+- Queue delay.
+- Token called.
+- Lab report published.
+- Prescription available.
+- Payment confirmation.
+- Payment failure.
+- Facility booking confirmation.
+- Wheelchair assistance assigned.
+- Food order status.
+- Parking confirmation.
+- Accommodation confirmation.
+- Follow-up reminder.
+
+Provide user notification preferences and consent controls.
+
+---
+
+# 15. HOSPITAL ADMINISTRATION PORTAL
+
+Build an enterprise-grade admin dashboard.
+
+ADMIN SIDEBAR:
+
+1. Overview
+2. Hospital Profile
+3. Branch Management
+4. Departments
+5. Patient Management
+6. Doctor Management
+7. Consultant Management
+8. Staff Management
+9. Appointments
+10. Queue Management
+11. Laboratory
+12. Reports
+13. Medical Records
+14. Billing & Payments
+15. Pharmacy
+16. Facility Management
+17. Parking
+18. Accommodation
+19. Food Services
+20. Inventory
+21. Notifications
+22. Analytics
+23. Roles & Permissions
+24. Audit Logs
+25. Settings
+
+ADMIN OVERVIEW:
+
+Display:
+- Total patients.
+- Today's appointments.
+- Doctors available.
+- Current waiting patients.
+- Pending lab reports.
+- Facility requests.
+- Today's collections.
+- Bed occupancy.
+- Appointment trends.
+- Department performance.
+- Queue waiting-time analytics.
+
+Use interactive charts and date filters.
+
+ADMIN ACTIONS:
+
+- Create departments.
+- Add doctors.
+- Add consultants.
+- Add staff.
+- Assign staff roles.
+- Configure schedules.
+- Manage appointments.
+- Configure token systems.
+- Manage lab tests.
+- Set test pricing.
+- Manage facilities.
+- Configure parking inventory.
+- Manage accommodation rooms.
+- Configure payment settings.
+- Export reports.
+- View audit logs.
+
+---
+
+# 16. PLATFORM SUPER ADMIN
+
+Create a separate platform-owner dashboard.
+
+SUPER ADMIN MODULES:
+
+1. Global Overview
+2. Hospital Registration
+3. Hospital Verification
+4. Hospital Management
+5. Subscription Plans
+6. Billing & Revenue
+7. Platform Users
+8. Support Tickets
+9. Integrations
+10. Global Analytics
+11. Security Monitoring
+12. Platform Settings
+
+SUPER ADMIN FEATURES:
+
+- View all hospitals.
+- Approve hospital registrations.
+- Suspend or reactivate hospitals.
+- Manage subscription plans.
+- View hospital usage.
+- View subscription payments.
+- Manage platform configuration.
+- Monitor service availability.
+- Manage support tickets.
+- Review security events.
+
+Hospitals must not be able to access platform-level administration.
+
+---
+
+# 17. AI HOSPITAL ASSISTANT
+
+Create an optional AI assistant for patients and hospital staff.
+
+PATIENT ASSISTANT:
+
+- Help find hospital departments.
+- Explain booking procedures.
+- Answer facility questions.
+- Guide patients to hospital services.
+- Explain how to access reports.
+- Help with appointment management.
+
+STAFF ASSISTANT:
+
+- Explain system workflows.
+- Help locate administrative features.
+- Summarize authorized operational information.
+
+Use an approved AI API through secure server-side integration.
+
+Do not allow the assistant to diagnose diseases, prescribe medicine, independently interpret critical results or replace medical professionals.
+
+---
+
+# 18. DATABASE ARCHITECTURE
+
+Use PostgreSQL.
+
+Design normalized tables with proper foreign keys, indexes and constraints.
+
+CORE TABLES:
+
+- hospitals
+- hospital_branches
+- hospital_departments
+- users
+- roles
+- permissions
+- user_roles
+- patients
+- patient_family_members
+- doctors
+- consultants
+- staff_profiles
+- doctor_schedules
+- appointments
+- appointment_slots
+- queue_tokens
+- queue_events
+- consultations
+- diagnoses
+- prescriptions
+- prescription_items
+- lab_test_catalog
+- lab_orders
+- lab_samples
+- lab_results
+- report_reviews
+- medical_documents
+- invoices
+- payments
+- refunds
+- facilities
+- facility_inventory
+- facility_bookings
+- parking_slots
+- accommodation_rooms
+- food_menu_items
+- food_orders
+- notifications
+- support_tickets
+- audit_logs
+- subscriptions
+- hospital_settings
+
+Add hospital_id and branch_id where appropriate.
+
+Implement:
+- Foreign key constraints.
+- Unique identifiers.
+- Database indexes.
+- Tenant isolation.
+- Role-based permissions.
+- Row-level security where supported.
+- Soft deletion where appropriate.
+- Audit history for sensitive operations.
+
+Do not put all data into a single generic JSON field.
+
+Use secure private storage for medical documents.
+
+---
+
+# 19. AUTHENTICATION AND AUTHORIZATION
+
+Create separate role-based experiences.
+
+ROLES:
+
+1. Platform Super Admin
+2. Hospital Admin
+3. Branch Admin
+4. Doctor
+5. Consultant
+6. Nurse
+7. Lab Technician
+8. Lab Report Verifier
+9. Receptionist
+10. Billing Staff
+11. Pharmacy Staff
+12. Facility Manager
+13. Facility Staff
+14. Patient
+15. Caregiver with authorized access
+
+After login, redirect each role to the correct dashboard.
+
+Do not rely on frontend route hiding alone.
+
+Verify authorization on every protected server-side operation.
+
+Implement:
+- Secure authentication.
+- Session handling.
+- Password recovery.
+- Optional multi-factor authentication.
+- Role-based route protection.
+- Tenant isolation.
+- Login history.
+- Audit logs.
+- Session expiration.
+
+---
+
+# 20. TECHNICAL STACK
+
+Use the following preferred architecture:
+
+FRONTEND:
+- React.
+- TypeScript.
+- Vite or Next.js.
+- Tailwind CSS.
+- shadcn/ui.
+- Lucide React.
+- Framer Motion.
+- React Hook Form.
+- Zod.
+- TanStack Query.
+
+BACKEND:
+- Node.js.
+- NestJS or structured API backend.
+- REST APIs.
+- WebSockets for realtime workflows.
+
+DATABASE:
+- PostgreSQL.
+- Supabase if suitable for the initial implementation.
+
+AUTHENTICATION:
+- Supabase Auth or equivalent secure authentication.
+
+STORAGE:
+- Private object storage with signed URLs and access controls.
+
+PAYMENTS:
+- Razorpay test integration initially.
+
+HOSTING:
+- Vercel for frontend.
+- Suitable managed backend and database hosting.
+
+Keep secrets in environment variables. Never expose service-role keys or private API credentials in frontend code.
+
+Use a modular architecture so individual modules can be developed and maintained independently.
+
+---
+
+# 21. SECURITY AND INDIAN HEALTHCARE COMPLIANCE
+
+Treat medical data as highly sensitive.
+
+Implement:
+- Appropriate consent management.
+- Data minimization.
+- Encryption in transit.
+- Encryption at rest where supported.
+- Secure authentication.
+- Role-based access.
+- Medical document access logs.
+- Data export and correction workflows.
+- Retention and deletion policies.
+- Secure backups.
+- Audit trails.
+- Secure payment verification.
+- Protection against common web application vulnerabilities.
+
+Design with India's Digital Personal Data Protection Act and applicable rules in mind.
+
+Plan for relevant healthcare interoperability standards such as HL7 FHIR where appropriate.
+
+Do not claim legal or regulatory compliance simply because features have been implemented. The deployed system must undergo appropriate security, privacy and compliance review.
+
+---
+
+# 22. RESPONSIVE DESIGN
+
+The complete platform must work on:
+
+- Desktop computers.
+- Laptops.
+- Tablets.
+- Android phones.
+- iPhones.
+
+Patient portal should prioritize mobile usability.
+
+Admin and staff dashboards should prioritize desktop usability while remaining responsive.
+
+Use:
+- Responsive sidebars.
+- Mobile navigation.
+- Responsive tables.
+- Collapsible menus.
+- Touch-friendly controls.
+- Accessible forms.
+- Loading states.
+- Empty states.
+- Error states.
+- Success feedback.
+
+---
+
+# 23. DEVELOPMENT REQUIREMENTS
+
+Build in a structured manner.
+
+STEP 1:
+Create the global design system, typography, navigation and reusable UI components.
+
+STEP 2:
+Build the public landing website.
+
+STEP 3:
+Implement authentication and role-based routing.
+
+STEP 4:
+Build the patient portal.
+
+STEP 5:
+Build the doctor and staff portals.
+
+STEP 6:
+Build the hospital admin portal.
+
+STEP 7:
+Build the laboratory and facility modules.
+
+STEP 8:
+Build the platform super-admin portal.
+
+STEP 9:
+Connect all modules to the database.
+
+STEP 10:
+Implement realtime updates, payments and notifications.
+
+STEP 11:
+Test all role permissions and workflows.
+
+STEP 12:
+Optimize performance, accessibility and responsive layouts.
+
+---
+
+# 24. FUNCTIONALITY AND QUALITY REQUIREMENTS
+
+Every visible button must have a meaningful action.
+
+Every form must have validation.
+
+Every navigation link must lead to a real page.
+
+Every dashboard must use consistent data.
+
+Every list should support appropriate search, filters and pagination.
+
+Every important action should display success or error feedback.
+
+Every role must only access authorized modules.
+
+Every patient workflow should be connected to the correct backend data.
+
+Do not:
+- Use fake login functionality.
+- Hardcode dashboard values as permanent live metrics.
+- Create non-functional placeholder buttons.
+- Publish unverified medical reports.
+- Expose patient data between hospitals.
+- Store sensitive data in local storage.
+- Simulate successful payments without verification.
+- Claim external integrations are live when they are not.
+
+Use seed data for demonstration.
+
+Provide a clearly identified demo mode with sample users for each role.
+
+Include automated tests for:
+- Authentication.
+- Role permissions.
+- Hospital tenant isolation.
+- Appointment booking.
+- Queue token generation.
+- Laboratory report verification.
+- Payment verification.
+- Facility reservations.
+
+---
+
+# 25. FINAL DELIVERABLE
+
+Build a polished, fully navigable CareLink application with:
+
+1. Premium public website.
+2. Patient dashboard.
+3. Doctor dashboard.
+4. Consultant dashboard.
+5. Nurse and staff dashboard.
+6. Laboratory technician dashboard.
+7. Lab report verifier dashboard.
+8. Receptionist dashboard.
+9. Billing dashboard.
+10. Facility management dashboard.
+11. Hospital admin dashboard.
+12. Platform super-admin dashboard.
+
+Include:
+- Complete responsive UI.
+- Reusable components.
+- Functional authentication.
+- Connected database.
+- Role-based access.
+- Working core workflows.
+- Sample data.
+- API structure.
+- Environment configuration example.
+- Setup documentation.
+- Testing documentation.
+- Deployment instructions.
+
+The finished product should look and feel like a premium healthcare SaaS company, not a student project or a generic hospital template.
+
+**PRODUCT VISION:**
+
+CareLink should become a single digital infrastructure through which patients can discover hospitals, book doctors, avoid unnecessary queues, access medical reports, make payments, request wheelchairs, order food, reserve parking and arrange family accommodation.
+
+At the same time, hospitals should be able to manage their doctors, patients, laboratories, employees, billing and physical facilities through one connected system.
+
+Build with scalability, usability, security and reliability as the highest priorities.
+
+Start by establishing the complete project architecture and design system, then implement the application module by module without compromising existing functionality.

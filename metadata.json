@@ -1,0 +1,6 @@
+{
+  "name": "CareLink",
+  "description": "Smart multi-hospital management and patient experience ecosystem connecting appointments, live queues, medical records, labs, billing, and hospital facilities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

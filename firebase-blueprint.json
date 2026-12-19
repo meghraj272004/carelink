@@ -1,0 +1,204 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile synchronized to Firestore with role and hospital tenant assignment.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": {
+          "type": "string",
+          "enum": ["patient", "doctor", "consultant", "nurse", "lab_tech", "lab_verifier", "receptionist", "billing", "facility_staff", "hospital_admin", "super_admin"]
+        },
+        "hospitalId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "branchId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII sub-document containing email, phone, DOB, address, and emergency contact.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "dob": { "type": "string", "maxLength": 20 },
+        "gender": { "type": "string", "enum": ["female", "male", "other", "prefer_not_to_say"] },
+        "address": { "type": "string", "maxLength": 300 },
+        "emergencyContact": { "type": "string", "maxLength": 160 },
+        "patientMrn": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "Hospital": {
+      "title": "Hospital",
+      "description": "Registered hospital tenant directory record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 240 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "verificationStatus": { "type": "string", "enum": ["verified", "pending", "suspended"] },
+        "subscriptionPlan": { "type": "string", "enum": ["Starter", "Growth", "Enterprise"] },
+        "isDemo": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "city", "verificationStatus", "subscriptionPlan", "isDemo", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Tenant-isolated patient appointment bound to hospital, doctor, and time slot.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hospitalId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "branchId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "maxLength": 120 },
+        "doctorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "doctorName": { "type": "string", "maxLength": 120 },
+        "department": { "type": "string", "maxLength": 100 },
+        "date": { "type": "string", "maxLength": 20 },
+        "slot": { "type": "string", "maxLength": 20 },
+        "reason": { "type": "string", "maxLength": 400 },
+        "fee": { "type": "number" },
+        "status": { "type": "string", "enum": ["confirmed", "checked_in", "completed", "cancelled", "rescheduled"] },
+        "paymentStatus": { "type": "string", "enum": ["paid", "pending", "pay_at_hospital", "refunded"] },
+        "tokenNumber": { "type": "string", "maxLength": 24 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "hospitalId", "patientUid", "patientName", "doctorId", "doctorName", "department", "date", "slot", "fee", "status", "paymentStatus", "createdAt", "updatedAt"]
+    },
+    "QueueToken": {
+      "title": "QueueToken",
+      "description": "Live hospital virtual queue token scoped to a hospital tenant.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hospitalId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "maxLength": 120 },
+        "tokenNumber": { "type": "string", "maxLength": 24 },
+        "category": { "type": "string", "enum": ["Reception", "Consultation", "Laboratory", "Blood Collection", "Radiology", "Pharmacy", "Billing", "Discharge"] },
+        "serviceName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["registered", "waiting", "approaching", "called", "in_service", "completed", "cancelled", "missed"] },
+        "priority": { "type": "string", "enum": ["normal", "priority", "emergency_triage"] },
+        "position": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "hospitalId", "patientUid", "patientName", "tokenNumber", "category", "serviceName", "status", "priority", "position", "createdAt", "updatedAt"]
+    },
+    "LabOrder": {
+      "title": "LabOrder",
+      "description": "Laboratory test order requiring verifier sign-off before publication.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hospitalId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "maxLength": 120 },
+        "testName": { "type": "string", "maxLength": 140 },
+        "sampleId": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["requested", "awaiting_sample", "collected", "processing", "pending_verification", "approved", "rejected", "correction_requested"] },
+        "resultValue": { "type": "string", "maxLength": 120 },
+        "referenceRange": { "type": "string", "maxLength": 120 },
+        "isAbnormal": { "type": "boolean" },
+        "reviewerName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "hospitalId", "patientUid", "patientName", "testName", "status", "createdAt", "updatedAt"]
+    },
+    "FacilityBooking": {
+      "title": "FacilityBooking",
+      "description": "Hospital patient service request for wheelchair, food, parking, accommodation, or charging station.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hospitalId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "maxLength": 120 },
+        "facilityType": { "type": "string", "enum": ["wheelchair", "food", "parking", "accommodation", "charging"] },
+        "summary": { "type": "string", "maxLength": 240 },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending_confirmation", "assigned", "confirmed", "in_progress", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "hospitalId", "patientUid", "patientName", "facilityType", "summary", "amount", "status", "createdAt", "updatedAt"]
+    },
+    "ContactInquiry": {
+      "title": "ContactInquiry",
+      "description": "Public contact or hospital onboarding inquiry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "organization": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "email", "message", "createdAt"]
+    },
+    "WorkspaceSync": {
+      "title": "WorkspaceSync",
+      "description": "Per-user persisted workspace snapshot for cloud-synced CareLink interactions.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "activeHospitalId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "activeHospitalId", "theme", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Non-PII user role and hospital tenant mapping."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "UserPrivateInfo" },
+      "description": "Strictly owner-only PII profile information."
+    },
+    "/hospitals/{hospitalId}": {
+      "schema": { "$ref": "Hospital" },
+      "description": "Public hospital directory profiles with verification status."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "Appointment" },
+      "description": "Tenant-isolated patient appointments."
+    },
+    "/queueTokens/{tokenId}": {
+      "schema": { "$ref": "QueueToken" },
+      "description": "Real-time virtual queue tokens."
+    },
+    "/labOrders/{orderId}": {
+      "schema": { "$ref": "LabOrder" },
+      "description": "Laboratory test orders with strict verifier sign-off."
+    },
+    "/facilityBookings/{bookingId}": {
+      "schema": { "$ref": "FacilityBooking" },
+      "description": "Hospital facility reservations and requests."
+    },
+    "/contactInquiries/{inquiryId}": {
+      "schema": { "$ref": "ContactInquiry" },
+      "description": "Submitted public contact inquiries."
+    },
+    "/userPrefs/{userId}": {
+      "schema": { "$ref": "WorkspaceSync" },
+      "description": "User workspace preferences synced across sessions."
+    }
+  }
+}

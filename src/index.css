@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Tamil", "Noto Sans Kannada", "Noto Sans Bengali", "Noto Sans Malayalam", "Noto Sans Gujarati", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Tamil", "Noto Sans Kannada", "Noto Sans Bengali", "Noto Sans Malayalam", "Noto Sans Gujarati", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-primary: #102B42;
+  --color-navy-deep: #0B1D2A;
+  --color-teal-care: #0D9488;
+  --color-cyan-care: #22D3EE;
+  --color-canvas-light: #F5F8FB;
+  --color-ink-primary: #172B3A;
+  --color-ink-secondary: #5B6B7F;
+  --color-border-hairline: #E3E9F0;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.care-card-hover {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.care-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px -18px rgba(16, 43, 66, 0.22);
+}
+
+.dark .care-card-hover:hover {
+  box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.55);
+}
+
+/* Refined quiet scrollbars */
+.care-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.care-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.care-scroll::-webkit-scrollbar-thumb {
+  background: rgba(91, 107, 127, 0.25);
+  border-radius: 9999px;
+}
+
+.care-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(13, 148, 136, 0.45);
+}
+
+/* Smooth reduced-motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
